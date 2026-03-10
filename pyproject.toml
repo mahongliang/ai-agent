@@ -1,0 +1,47 @@
+[project]
+name = "realtime-api"
+version = "0.1.0"
+description = "LiveKit-based Realtime API compatible with OpenAI Realtime API"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your@email.com"}
+]
+
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "websockets>=12.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "pyjwt>=2.8.0",
+    "livekit-agents>=0.9.0",
+    "livekit>=0.12.0",
+    "python-dotenv>=1.0.0",
+    "numpy>=1.26.0",
+]
+
+# Optional: LiveKit plugins (requires compatible Python version)
+# Uncomment these when using Python 3.11-3.13
+# livekit-plugins-deepgram>=0.6.0
+# livekit-plugins-openai>=0.7.0
+# livekit-plugins-silero>=0.6.0
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.26.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/realtime_api"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
